@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Takāmul Cup – Falcon's Talon Edition</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Lato:wght@400;600;700&family=Tajawal:wght@700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ==== GLOBAL SITE HEADER (shared) ==== */
+
+        .site-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 12px 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .site-header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .site-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .site-brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #f5ddb8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #d4af37;
+        }
+
+        .site-brand-logo img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+
+        .site-brand-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.05em;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .site-nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .site-nav a {
+            color: #f5f7fa;
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .site-nav a:hover {
+            background: #f5ddb8;
+            color: #1a1a2e;
+            border-color: #d4af37;
+        }
+
+        .site-nav a.current {
+            background: #d4af37;
+            color: #1a1a2e;
+            border-color: #f5ddb8;
+        }
+
+        /* ==== PAGE LAYOUT ==== */
+
+        .page-wrapper {
+            padding: 25px 20px 40px;
+        }
+
+        .page {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.2);
+            overflow: hidden;
+            border-radius: 18px;
+        }
+
+        .header {
+            background: white;
+            padding: 15px 30px;
+            text-align: center;
+            border-bottom: 4px solid #d4af37;
+        }
+
+        .nyuad-logo {
+            max-width: 200px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .hero {
+            background: #f9f3d9;
+            padding: 20px 30px;
+            text-align: center;
+        }
+
+        .takamul-logo {
+            max-width: 120px;
+            height: auto;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+
+        .main-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.4em;
+            font-weight: 900;
+            color: #1a1a2e;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .arabic-title {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .tagline {
+            font-size: 1.05em;
+            color: #2c3e50;
+            font-weight: 700;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        .content {
+            padding: 18px 30px 26px;
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #57068c 0%, #8900e1 100%);
+            color: white;
+            padding: 15px 12px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(87, 6, 140, 0.3);
+        }
+
+        .info-icon {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .calendar-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 6px;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 5px auto;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .calendar-month {
+            background: #d4af37;
+            color: #1a1a2e;
+            font-size: 0.4em;
+            font-weight: 900;
+            width: 100%;
+            padding: 3px 0;
+            border-radius: 6px 6px 0 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .calendar-day {
+            color: #1a1a2e;
+            font-size: 0.8em;
+            font-weight: 900;
+            padding: 3px 0;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+            opacity: 0.9;
+        }
+
+        .info-value {
+            font-size: 0.9em;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .highlight {
+            background: #f4e5a8;
+            color: #1a1a2e;
+            padding: 14px 18px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .highlight h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3em;
+            margin-bottom: 7px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .highlight p {
+            font-size: 0.82em;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: #e8c875;
+            color: #1a1a2e;
+            padding: 14px 18px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(232, 200, 117, 0.3);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2em;
+            font-weight: 900;
+            display: block;
+            line-height: 1;
+            color: #1a1a2e;
+        }
+
+        .stat-label {
+            font-size: 0.75em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-top: 3px;
+            display: block;
+        }
+
+        .competition-structure {
+            background: #d4915a;
+            color: #1a1a2e;
+            padding: 14px 18px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(212, 145, 90, 0.4);
+        }
+
+        .competition-structure h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15em;
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #1a1a2e;
+        }
+
+        .stages {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stage {
+            background: rgba(26, 26, 46, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px 6px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            border: 2px solid rgba(26, 26, 46, 0.25);
+        }
+
+        .stage-number {
+            font-size: 1.4em;
+            font-weight: 900;
+            display: block;
+            margin-bottom: 3px;
+            color: #1a1a2e;
+        }
+
+        .stage-name {
+            font-size: 0.65em;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #2c3e50;
+        }
+
+        .arrow {
+            font-size: 1.2em;
+            opacity: 0.6;
+            color: #1a1a2e;
+        }
+
+        .universities {
+            background: linear-gradient(135deg, #6b4ba6 0%, #9b59b6 100%);
+            color: white;
+            padding: 14px 18px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(107, 75, 166, 0.3);
+        }
+
+        .universities h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15em;
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .uni-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
+        }
+
+        .uni-badge {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            padding: 9px 7px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.68em;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            line-height: 1.3;
+        }
+
+        .uni-badge.centered {
+            grid-column: 1 / -1;
+            max-width: 60%;
+            margin: 0 auto;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 14px 30px;
+            text-align: center;
+        }
+
+        .director-name {
+            font-size: 1.05em;
+            font-weight: 700;
+            color: #d4af37;
+            margin-bottom: 3px;
+            line-height: 1.2;
+        }
+
+        .director-title {
+            font-size: 0.75em;
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .footer p {
+            font-size: 0.7em;
+            margin: 2px 0;
+            opacity: 0.95;
+            line-height: 1.3;
+        }
+
+        .collaboration {
+            margin-top: 4px;
+            font-size: 0.7em;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .site-header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .site-nav {
+                flex-wrap: wrap;
+            }
+
+            .page-wrapper {
+                padding: 15px 10px 25px;
+            }
+
+            .page {
+                border-radius: 0;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stages {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 0;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+                background: white;
+            }
+
+            .page {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .site-header {
+                display: none;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Global site header -->
+    <header class="site-header">
+        <div class="site-header-inner">
+            <div class="site-brand">
+                <div class="site-brand-logo">
+                    <img src="https://d41chssnpqdne.cloudfront.net/user_upload_by_module/chat_bot/files/2335487/ajzpjObnS7ayBSdJ.png?Expires=1764411710&Signature=XBsGsGPwbKWbQ9EOBsEEVBSX~dv06luidx4gxCqZWsnUsm97hclnXiANpa0TKo3hcXFQzTR2yBOlB~HkA1pyD9M6jIqsezaF~YjNufekV0aDTkCusuKGr0eANlzghsgqzidCjus-5dDleQQxm1zEGqqknSpQ5v8Z1QOHSbyykpcvl2Hx8WVBO808gXwbbbSTdsDzI1W-SuKR7MODz6w3MiagTBfyHon4~LdgTZbAZwyrLJ0u8LehpaMZVmkz8UOm7IAXOtieq51IYPzF9kG0fz-4WOvz55RGucK-fVfxyhdTqBNi~D1yg8mA0iaM0LEs51LrC1W3w3Kmm0ZUvm-9aw__&Key-Pair-Id=K3USGZIKWMDCSX" alt="Takāmul Cup">
+                </div>
+                <div class="site-brand-name">Takāmul Cup</div>
+            </div>
+            <nav class="site-nav">
+                <a href="index.html" class="current">Overview</a>
+                <a href="structure.html">Competition Structure</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+        <div class="page">
+            <div class="header">
+                <img src="https://d41chssnpqdne.cloudfront.net/user_upload_by_module/chat_bot/files/2335487/XpB78X6O1nrtih8u.jpg?Expires=1764411710&Signature=O0wJaS97wYbAjvK8dC1eKrGfg~L17gdJsSbyvkXyVGrVa3CSPYsAyW7cvIt1dOEk4YKJ-nT2JSoeoToSpl-mgr91-eqnw3JynGJSfOgIjmuC1vbkc0xeYERlh8tLeYrGnhuWlywtGkNgLVCXChj9Mh~LoJDSFArSLNlmUSRDUdcokYFU-Shs0q4mpUGTrFqyWnH16V1k8d3ku9-ZJsAyqt0hwchFtcypHlAfpjxv8sOO72uu9QT-hjj7gA9hmZyiknU3ElBUYOZ9IUgMVksmxyOmpLxJt9IHwjq2CP2cbzjO5hOrYI-nKhoDKMJzmspEx3icpcRfogrJayoDp5-EGQ__&Key-Pair-Id=K3USGZIKWMDCSX" alt="NYU Abu Dhabi" class="nyuad-logo">
+            </div>
+
+            <div class="hero">
+                <img src="https://d41chssnpqdne.cloudfront.net/user_upload_by_module/chat_bot/files/2335487/ajzpjObnS7ayBSdJ.png?Expires=1764411710&Signature=XBsGsGPwbKWbQ9EOBsEEVBSX~dv06luidx4gxCqZWsnUsm97hclnXiANpa0TKo3hcXFQzTR2yBOlB~HkA1pyD9M6jIqsezaF~YjNufekV0aDTkCusuKGr0eANlzghsgqzidCjus-5dDleQQxm1zEGqqknSpQ5v8Z1QOHSbyykpcvl2Hx8WVBO808gXwbbbSTdsDzI1W-SuKR7MODz6w3MiagTBfyHon4~LdgTZbAZwyrLJ0u8LehpaMZVmkz8UOm7IAXOtieq51IYPzF9kG0fz-4WOvz55RGucK-fVfxyhdTqBNi~D1yg8mA0iaM0LEs51LrC1W3w3Kmm0ZUvm-9aw__&Key-Pair-Id=K3USGZIKWMDCSX" alt="Takāmul Cup" class="takamul-logo">
+                <h1 class="main-title">TAKĀMUL CUP</h1>
+                <h2 class="subtitle">Falcon's Talon Edition</h2>
+                <p class="arabic-title">كأس التكامل: نسخة مخلب الصقر</p>
+                <div class="tagline">UAE National Integration Bee</div>
+            </div>
+
+            <div class="content">
+                <div class="info-grid">
+                    <div class="info-box">
+                        <div class="calendar-icon">
+                            <div class="calendar-month">DEC</div>
+                            <div class="calendar-day">7</div>
+                        </div>
+                        <div class="info-label">Date</div>
+                        <div class="info-value">Sunday<br>Dec 7, 2025</div>
+                    </div>
+
+                    <div class="info-box">
+                        <span class="info-icon">🕐</span>
+                        <div class="info-label">Time</div>
+                        <div class="info-value">9:00 AM – 5:00 PM<br>(GST)</div>
+                    </div>
+
+                    <div class="info-box">
+                        <span class="info-icon">📍</span>
+                        <div class="info-label">Venue</div>
+                        <div class="info-value">NYU Abu Dhabi<br>C2 West Forum</div>
+                    </div>
+                </div>
+
+                <div class="highlight">
+                    <h2>🏆 Battle of Mathematical Excellence</h2>
+                    <p>Join the UAE's premier integration competition where the nation's brightest mathematical minds compete in speed, accuracy, and strategic problem-solving!</p>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-number">35+</span>
+                        <span class="stat-label">Competitors</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">7</span>
+                        <span class="stat-label">Universities</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Stages</span>
+                    </div>
+                </div>
+
+                <div class="competition-structure">
+                    <h3>⚔️ Competition Structure</h3>
+                    <div class="stages">
+                        <div class="stage">
+                            <span class="stage-number">1</span>
+                            <div class="stage-name">Qualifiers<br>(35 → 16)</div>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="stage">
+                            <span class="stage-number">2</span>
+                            <div class="stage-name">Round<br>of 16</div>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="stage">
+                            <span class="stage-number">3</span>
+                            <div class="stage-name">Quarter-<br>finals</div>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="stage">
+                            <span class="stage-number">4</span>
+                            <div class="stage-name">Semi-<br>finals</div>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="stage">
+                            <span class="stage-number">5</span>
+                            <div class="stage-name">Champion-<br>ship</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="universities">
+                    <h3>🎓 Participating Universities</h3>
+                    <div class="uni-grid">
+                        <div class="uni-badge">Abu Dhabi University</div>
+                        <div class="uni-badge">American University in Dubai</div>
+                        <div class="uni-badge">Middlesex University Dubai</div>
+                        <div class="uni-badge">Heriot-Watt University Dubai</div>
+                        <div class="uni-badge">UAE University</div>
+                        <div class="uni-badge">NYU Abu Dhabi</div>
+                        <div class="uni-badge centered">Mohamed Bin Zayed University for Artificial Intelligence</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p class="director-name">Dr. Dania Zantout</p>
+                <p class="director-title">Founding and Executive Director, Takāmul Cup (Inaugural Edition)</p>
+                <p>Math Program, Division of Science • NYU Abu Dhabi</p>
+                <p class="collaboration">In collaboration with NYU Abu Dhabi Math SIG</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
